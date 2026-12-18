@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администрирования</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark text-white" id="sidebar-wrapper">
+            <div class="sidebar-heading text-center py-4 fs-4 fw-bold border-bottom border-secondary">
+                <i class="fas fa-dumbbell"></i>
+                <span class="nav-text ms-2">Fitness Gym</span>
+            </div>
+            <div class="list-group list-group-flush mt-3">
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="showSection('system')">
+                    <i class="fas fa-server"></i> <span class="nav-text ms-3">Состояние сервера</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white active" onclick="showSection('clients')">
+                    <i class="fas fa-users"></i> <span class="nav-text ms-3">Клиенты</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="showSection('schedule')">
+                    <i class="fas fa-calendar-alt"></i> <span class="nav-text ms-3">Расписание</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="showSection('sales')">
+                    <i class="fas fa-shopping-cart"></i> <span class="nav-text ms-3">Продажи</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="showSection('directory')">
+                    <i class="fas fa-tags"></i> <span class="nav-text ms-3">Абонементы</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="showSection('trainers')">
+                    <i class="fas fa-user-tie"></i> <span class="nav-text ms-3">Тренеры</span>
+                </a>
+            </div>
+        </div> 
+        
+        <div id="page-content-wrapper" class="w-100 p-4">
+            <!-- СЕКЦИЯ СОСТОЯНИЯ СЕРВЕРА -->
+            <div id="systemSection" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Состояние сервера</h2>
+                    <button class="btn btn-danger" onclick="restartServer()">
+                        <i class="fas fa-power-off"></i> Перезапустить сервер
+                    </button>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-primary h-100">
+                            <div class="card-header bg-primary text-white">Время работы (Uptime)</div>
+                            <div class="card-body">
+                                <h3 id="sysUptime" class="mb-0">Загрузка...</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-success h-100">
+                            <div class="card-header bg-success text-white">Использование памяти (RAM)</div>
+                            <div class="card-body">
+                                <h3 id="sysMemory" class="mb-0">Загрузка...</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-info h-100">
+                            <div class="card-header bg-info text-white">Количество потоков (Threads)</div>
+                            <div class="card-body">
+                                <h3 id="sysThreads" class="mb-0">Загрузка...</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-secondary h-100">
+                            <div class="card-header bg-secondary text-white">Окружение</div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Ядер CPU:</strong> <span id="sysCpuCores"></span></p>
+                                <p class="mb-1"><strong>ОС:</strong> <span id="sysOs"></span></p>
+                                <p class="mb-0"><strong>.NET:</strong> <span id="sysDotnet"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Секция клиентов -->
+            <div id="clientsSection">
+                <h2 class="mb-4">Управление клиентами</h2>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" onclick="loadClients()">Обновить</button>
+                                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addClientModal" onclick="loadTrainersForModal()">Добавить</button>
+                            </div>
+                            <!-- ПОЛЕ ПОИСКА -->
+                            <div style="width: 300px;">
+                                <input type="text" class="form-control" id="clientSearchInput" placeholder="Поиск по ФИО или телефону..." onkeyup="filterClients()">
+                            </div>
+                        </div>
+                        <table class="table table-hover mt-3">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Код</th>
+                                    <th>ФИО</th>
+                                    <th>Телефон</th>
+                                    <th>Тренер</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody">
+                                <tr><td colspan="4" class="text-center">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>  
+            
+            <div id="salesSection" style="display: none;">
+                <h2 class="mb-4">Продажи и журнал операций</h2>
+                <!-- Карточки статистики -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card bg-primary text-white shadow-sm">
+                            <div class="card-body p-3">
+                                <h6 class="mb-1">Выручка за сегодня</h6>
+                                <h3 class="mb-0" id="dashTodayRevenue">0 ₽</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white shadow-sm">
+                            <div class="card-body p-3">
+                                <h6 class="mb-1">Общая выручка</h6>
+                                <h3 class="mb-0" id="dashTotalRevenue">0 ₽</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white shadow-sm">
+                            <div class="card-body p-3">
+                                <h6 class="mb-1">Всего клиентов</h6>
+                                <h3 class="mb-0" id="dashTotalClients">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-dark text-white shadow-sm">
+                            <div class="card-body p-3">
+                                <h6 class="mb-1">Загрузка на сегодня</h6>
+                                <h3 class="mb-0"><span id="dashTodayBookings">0</span> / <span id="dashTodaySlots">0</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Форма продажи -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white fw-bold">Оформить новую продажу</div>
+                    <div class="card-body">
+                        <form id="sellMembershipForm">
+                            <div class="row">
+                                <div class="col-md-5 mb-3">
+                                    <label class="form-label">Клиент</label>
+                                    <select class="form-select" id="saleClient" required>
+                                        <option value="">Выберите клиента...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5 mb-3">
+                                    <label class="form-label">Тип абонемента</label>
+                                    <select class="form-select" id="saleType" required>
+                                        <option value="">Выберите тип...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-3 d-flex align-items-end">
+                                    <button type="button" class="btn btn-success w-100" onclick="sellMembership()">Продать</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Журнал продаж (на всю ширину) -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Журнал продаж</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Дата продажи</th>
+                                        <th>Клиент</th>
+                                        <th>Абонемент</th>
+                                        <th>Сумма</th>
+                                        <th>Действует до</th>
+                                        <th>Статус</th>
+                                        <th>Действие</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="salesJournalBody">
+                                    <tr><td colspan="7" class="text-center">Загрузка...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="scheduleSection" style="display: none;">
+                <h2 class="mb-4">Расписание тренировок</h2>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Выберите дату</label>
+                                <input type="date" class="form-control" id="scheduleDate" onchange="loadSchedule()">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addSlotModal" onclick="loadTrainersForSlotModal()">Создать слот</button>
+                            </div>
+                        </div>
+                        
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Время</th>
+                                    <th>Тренер</th>
+                                    <th>Записаны</th>
+                                    <th>Свободно</th>
+                                    <th>Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleTableBody">
+                                <tr><td colspan="4" class="text-center">Выберите дату</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> 
+            <!-- СЕКЦИЯ ТРЕНЕРОВ -->
+            <div id="trainersSection" style="display: none;">
+                <h2 class="mb-4">Управление тренерами</h2>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <button class="btn btn-primary" onclick="loadTrainers()">Обновить</button>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addTrainerModal">Добавить тренера</button>
+                        </div>
+                        <table class="table table-hover mt-3">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Код</th>
+                                    <th>ФИО</th>
+                                    <th>Опыт работы (лет)</th>
+                                    <th>Специализация</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trainersTableBody">
+                                <tr><td colspan="4" class="text-center">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- СЕКЦИЯ СПРАВОЧНИКОВ -->
+            <div id="directorySection" style="display: none;">
+                <h2 class="mb-4">Справочник абонементов</h2>
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                        <span>Типы абонементов</span>
+                        <button class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#addTypeModal">+ Добавить тип</button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Название</th>
+                                    <th>Цена</th>
+                                    <th>Срок (дней)</th>
+                                    <th>Тип</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membershipTypesBody">
+                                <tr><td colspan="4" class="text-center">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>   
+        </div>
+    </div>
+    <div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addClientModalLabel">Добавить нового клиента</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addClientForm">
+                        <div class="mb-3">
+                            <label for="clientName" class="form-label">ФИО</label>
+                            <input type="text" class="form-control" id="clientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientPhone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="clientPhone" placeholder="+7..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientBirthDate" class="form-label">Дата рождения</label>
+                            <input type="date" class="form-control" id="clientBirthDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientTrainer" class="form-label">Тренер (необязательно)</label>
+                            <select class="form-select" id="clientTrainer">
+                                <option value="">Без тренера</option>
+                                <!-- Опции загрузятся через JS -->
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="saveClient()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addSlotModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Создать слот</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSlotForm">
+                        <div class="mb-3">
+                            <label class="form-label">Тренер</label>
+                            <select class="form-select" id="slotTrainer" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Дата</label>
+                            <input type="date" class="form-control" id="slotDate" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label">Начало</label>
+                                <input type="time" class="form-control" id="slotStart" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label">Конец</label>
+                                <input type="time" class="form-control" id="slotEnd" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Вместимость (мест)</label>
+                            <input type="number" class="form-control" id="slotCapacity" value="1" min="1" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSlot()">Создать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Запись на тренировку</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="bookSlotCode">
+                    <div class="mb-3">
+                        <label class="form-label">Выберите клиента</label>
+                        <select class="form-select" id="bookClientId" required>
+                            <option value="">Загрузка...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="bookClient()">Записать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Модалка добавления типа абонемента -->
+    <div class="modal fade" id="addTypeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новый тип абонемента</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTypeForm">
+                        <div class="mb-3">
+                            <label class="form-label">Название</label>
+                            <input type="text" class="form-control" id="typeName" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label">Цена (руб.)</label>
+                                <input type="number" class="form-control" id="typePrice" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label">Срок (дней)</label>
+                                <input type="number" class="form-control" id="typeDays" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Категория</label>
+                            <select class="form-select" id="typeCategory" required>
+                                <option value="Single">Single (Разовый)</option>
+                                <option value="Regular" selected>Regular (Обычный)</option>
+                                <option value="WithTrainer">WithTrainer (С тренером)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="saveMembershipType()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Модалка заморозки абонемента -->
+    <div class="modal fade" id="freezeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">Заморозка абонемента</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="freezeMembershipId">
+                    <p>На сколько дней вы хотите заморозить абонемент?</p>
+                    <input type="number" class="form-control" id="freezeDays" min="1" max="90" value="14" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-info text-white" onclick="freezeMembership()">Заморозить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Модалка добавления тренера -->
+    <div class="modal fade" id="addTrainerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добавление тренера</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTrainerForm">
+                        <div class="mb-3">
+                            <label class="form-label">ФИО</label>
+                            <input type="text" class="form-control" id="trainerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Опыт работы (лет)</label>
+                            <input type="number" class="form-control" id="trainerExp" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Специализация</label>
+                            <input type="text" class="form-control" id="trainerSpec" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="saveTrainer()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+
+<!-- Visual Studio Browser Link -->
+<script type="text/javascript" src="/_vs/browserLink" async="async" id="__browserLink_initializationData" data-requestId="cd9b5ba63a1f4e288d105f9e33611cd4" data-requestMappingFromServer="false" data-connectUrl="http://localhost:57597/9b2661a6a3174b29bf7e1181e0f34242/browserLink"></script>
+<!-- End Browser Link -->
+</body>
+</html>

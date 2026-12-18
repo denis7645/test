@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "OGvaT34JD7o=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\devya\\Desktop\\Fitness_Gym\\Fitness.Kiosk\\Fitness.Kiosk.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\devya\\.nuget\\packages\\microsoft.web.webview2\\1.0.4370.26\\microsoft.web.webview2.1.0.4370.26.nupkg.sha512"
+  ],
+  "logs": []
+}

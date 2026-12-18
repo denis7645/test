@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "Fitness_Gym\\Fitness_Gym.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Fitness.Kiosk\\Fitness.Kiosk.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

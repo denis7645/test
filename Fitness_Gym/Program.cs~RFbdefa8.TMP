@@ -1,0 +1,29 @@
+using Fitness_Gym.Data;
+using Microsoft.EntityFrameworkCore;
+
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// 2. Регистрация сервисов
+builder.Services.AddControllers();             // <--- ВОТ ОНА, ВЕРНУЛАСЬ!
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddAuthorization();           // <--- Добавили в прошлом шаге
+
+var app = builder.Build();
+
+// 3. Настройка конвейера обработки запросов
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization(); // <--- Проверка прав (теперь работает, т.к. сервис добавлен)
+app.MapControllers();   // <--- Маршрутизация к контроллерам (теперь тоже работает)
+
+
+app.Run();

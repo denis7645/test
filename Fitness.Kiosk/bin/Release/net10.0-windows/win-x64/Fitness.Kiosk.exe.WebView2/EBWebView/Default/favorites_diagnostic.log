@@ -1,0 +1,19 @@
+2026-12-10 19:07:31.109: [INFO] CurrentProfilePath: C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default
+2026-12-10 19:07:31.109: [INFO] Profiles total count: 1
+2026-12-10 19:07:31.109: [INFO] Profile: name=Профиль 1 path=C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default lastActive=null
+2026-12-10 19:07:31.109: [INFO] LastUsedProfileDir: C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default
+2026-12-10 19:07:31.109: [INFO] OnDoneLoading sync enabled: 0
+2026-12-10 19:07:31.109: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-10 19:07:31.109: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-10 19:07:31.109: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-10 19:08:45.759: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-10 19:15:08.706: [INFO] CurrentProfilePath: C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default
+2026-12-10 19:15:08.706: [INFO] Profiles total count: 1
+2026-12-10 19:15:08.706: [INFO] Profile: name=Профиль 1 path=C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default lastActive=2026-12-10T19:07:33.448Z
+2026-12-10 19:15:08.706: [INFO] LastUsedProfileDir: C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default
+2026-12-10 19:15:08.706: [INFO] MostRecentlyActiveProfile: name=Профиль 1 path=C:\Users\devya\Desktop\Fitness_Gym\Fitness.Kiosk\bin\Release\net10.0-windows\win-x64\Fitness.Kiosk.exe.WebView2\EBWebView\Default lastActive=2026-12-10T19:07:33.448Z
+2026-12-10 19:15:08.706: [INFO] OnDoneLoading sync enabled: 0
+2026-12-10 19:15:08.706: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-10 19:15:08.706: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-10 19:15:08.706: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-10 19:15:38.547: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

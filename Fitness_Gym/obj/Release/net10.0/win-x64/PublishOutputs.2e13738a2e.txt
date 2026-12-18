@@ -1,0 +1,8 @@
+C:\Fitness_Release\Server\appsettings.Development.json
+C:\Fitness_Release\Server\appsettings.json
+C:\Fitness_Release\Server\Fitness_Gym.pdb
+C:\Fitness_Release\Server\static\css\style.css
+C:\Fitness_Release\Server\static\Index.html
+C:\Fitness_Release\Server\static\js\app.js
+C:\Fitness_Release\Server\Data\AppDbContext.cs
+C:\Fitness_Release\Server\Fitness_Gym.exe

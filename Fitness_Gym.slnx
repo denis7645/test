@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Fitness.Kiosk/Fitness.Kiosk.csproj" Id="a371fda3-ad0e-47e7-a5a3-b06e2215896e" />
+  <Project Path="Fitness_Gym/Fitness_Gym.csproj" />
+</Solution>

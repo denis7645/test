@@ -1,0 +1,5 @@
+C:\Fitness_Release\Kiosk\Fitness.Kiosk.pdb
+C:\Fitness_Release\Kiosk\Microsoft.Web.WebView2.Core.xml
+C:\Fitness_Release\Kiosk\Microsoft.Web.WebView2.WinForms.xml
+C:\Fitness_Release\Kiosk\Microsoft.Web.WebView2.Wpf.xml
+C:\Fitness_Release\Kiosk\Fitness.Kiosk.exe
